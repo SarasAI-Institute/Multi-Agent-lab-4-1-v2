@@ -1,0 +1,22 @@
+# Secrets & environment
+.env
+.env.local
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime artifacts
+workspace/
+comparison/results.json
+comparison_results.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
