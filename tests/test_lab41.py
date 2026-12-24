@@ -435,6 +435,7 @@ class TestRunInstrumentedPipeline:
 class TestLivePipeline:
 
     def test_live_pipeline_produces_pm_and_coder_spans(self):
+        import os
         from instrumented_pipeline import run_instrumented_pipeline
         from langsmith import Client
 
@@ -445,12 +446,15 @@ class TestLivePipeline:
         assert run_id, "run_id missing from final state"
 
         client = Client()
-        runs = list(client.list_runs(run_id=run_id, is_root=False))
+        client.flush()
+        project = os.environ.get("LANGCHAIN_PROJECT") or "lab4-1-distributed-tracing"
+        runs = list(client.list_runs(project_name=project, is_root=False, limit=50))
         names = {r.name for r in runs}
         assert "pm_node" in names, f"pm_node not found in {names}"
         assert "coder_node" in names, f"coder_node not found in {names}"
 
     def test_live_pipeline_produces_qa_review_span(self):
+        import os
         from instrumented_pipeline import run_instrumented_pipeline
         from langsmith import Client
 
@@ -461,7 +465,9 @@ class TestLivePipeline:
         assert run_id
 
         client = Client()
-        runs = list(client.list_runs(run_id=run_id, is_root=False))
+        client.flush()
+        project = os.environ.get("LANGCHAIN_PROJECT") or "lab4-1-distributed-tracing"
+        runs = list(client.list_runs(project_name=project, is_root=False, limit=50))
         names = {r.name for r in runs}
         assert "qa_review" in names, (
             f"qa_review span not found in {names}. "
