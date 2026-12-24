@@ -5,6 +5,8 @@ Build Autonomous Multi-Agent Systems · Saras AI Institute
 
 ---
 
+> **Python version:** Use **Python 3.11–3.13** (Python 3.14+ is not yet supported by all dependencies such as `chromadb`/`onnxruntime`).
+
 ## Objective
 
 Instrument the three-agent pipeline from Lab 3.4 so that a single
