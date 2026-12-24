@@ -15,7 +15,7 @@ from coder_agent import run_coder_agent
 from pm_agent import Spec, run_pm_agent
 from qa_agent import run_qa_agent_a2a
 
-MCP_SERVER = str(pathlib.Path(__file__).parent.parent / "mcp_server.py")
+MCP_SERVER = str(pathlib.Path(__file__).parent / "mcp_server.py")
 
 
 class PipelineState(TypedDict):
